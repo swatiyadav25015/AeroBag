@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroBag — Operations Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="/" class="brand">
+          <span class="brand-icon">✈</span>
+          <span class="brand-text">AeroBag</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-filter="All">
+          <span>▦</span>
+          <span class="nav-label">Operations</span>
+        </button>
+        <button type="button" class="sidebar-link" data-filter="Pending">
+          <span>⏱</span>
+          <span class="nav-label">Pending Pickups</span>
+        </button>
+        <button type="button" class="sidebar-link" data-filter="In Transit">
+          <span>🚚</span>
+          <span class="nav-label">In Transit</span>
+        </button>
+        <button type="button" class="sidebar-link" data-filter="Delivered">
+          <span>✓</span>
+          <span class="nav-label">Delivered</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link" id="collapseSidebarBtn">
+          <span>⇄</span>
+          <span class="nav-label">Collapse</span>
+        </button>
+        <a href="/logout" class="sidebar-link">
+          <span>⎋</span>
+          <span class="nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" class="icon-btn" id="mobileMenuBtn">☰</button>
+          <h1>Operations Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode">◐</button>
+          <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">↻ Refresh</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card" data-stat-filter="All">
+          <div class="stat-top">
+            <span>Total Bookings</span>
+            <span>📦</span>
+          </div>
+          <div class="stat-value" id="adminStatTotal">0</div>
+          <div class="stat-sub">All-time orders</div>
+        </div>
+
+        <div class="stat-card" data-stat-filter="Pending">
+          <div class="stat-top">
+            <span>Pending Pickups</span>
+            <span>⏱</span>
+          </div>
+          <div class="stat-value" id="adminStatPending">0</div>
+          <div class="stat-sub">Awaiting assignment</div>
+        </div>
+
+        <div class="stat-card" data-stat-filter="In Transit">
+          <div class="stat-top">
+            <span>In Transit</span>
+            <span>🚚</span>
+          </div>
+          <div class="stat-value" id="adminStatTransit">0</div>
+          <div class="stat-sub">Active deliveries</div>
+        </div>
+
+        <div class="stat-card" data-stat-filter="Delivered">
+          <div class="stat-top">
+            <span>Revenue</span>
+            <span>$</span>
+          </div>
+          <div class="stat-value" id="adminStatRevenue">$0</div>
+          <div class="stat-sub">Total booking value</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Order Management</h2>
+          <div class="filter-pills" id="adminFilterPills">
+            <button type="button" class="pill active" data-filter="All">All</button>
+            <button type="button" class="pill" data-filter="Pending">Pending</button>
+            <button type="button" class="pill" data-filter="In Transit">In Transit</button>
+            <button type="button" class="pill" data-filter="Delivered">Delivered</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="adminSearch" class="form-control search-input" placeholder="Search by Order ID, Customer, Agent...">
+        </div>
+
+        <div id="adminAlert" class="alert"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Airport / Destination</th>
+                <th>Delivery Agent</th>
+                <th>Status</th>
+                <th>Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 28px;">Loading all bookings...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

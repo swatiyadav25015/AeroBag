@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBag — Customer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body data-page="customer">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="/" class="brand">
+                    <span class="brand-icon">✈</span>
+                    <span class="brand-text">AeroBag</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="sidebar-link active" data-filter="All">
+                    <span>▦</span>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+                <button type="button" class="sidebar-link" data-filter="Pending">
+                    <span>🧳</span>
+                    <span class="nav-label">Pending Pickups</span>
+                </button>
+                <button type="button" class="sidebar-link" data-filter="In Transit">
+                    <span>🚚</span>
+                    <span class="nav-label">Track Deliveries</span>
+                </button>
+                <button type="button" class="sidebar-link" id="sidebarNewBooking">
+                    <span>＋</span>
+                    <span class="nav-label">New Booking</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="sidebar-link" id="collapseSidebarBtn">
+                    <span>⇄</span>
+                    <span class="nav-label">Collapse</span>
+                </button>
+                <a href="/logout" class="sidebar-link">
+                    <span>⎋</span>
+                    <span class="nav-label">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button type="button" class="icon-btn" id="mobileMenuBtn">☰</button>
+                    <h1>Customer Dashboard</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode">◐</button>
+                    <button type="button" class="btn btn-primary" id="openDrawerBtn">+ New Booking</button>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card" data-stat-filter="In Transit">
+                    <div class="stat-top">
+                        <span>Active Deliveries</span>
+                        <span>📦</span>
+                    </div>
+                    <div class="stat-value" id="statActive">0</div>
+                    <div class="stat-sub">Currently in progress</div>
+                </div>
+
+                <div class="stat-card" data-stat-filter="Delivered">
+                    <div class="stat-top">
+                        <span>Total Completed</span>
+                        <span>✓</span>
+                    </div>
+                    <div class="stat-value" id="statCompleted">0</div>
+                    <div class="stat-sub">Delivered safely</div>
+                </div>
+
+                <div class="stat-card" data-stat-filter="Pending">
+                    <div class="stat-top">
+                        <span>Next Pickup</span>
+                        <span>⏱</span>
+                    </div>
+                    <div class="stat-value" id="statNextPickup" style="font-size: 1.35rem;">None</div>
+                    <div class="stat-sub" id="statNextId">No upcoming pickup</div>
+                </div>
+            </section>
+
+            <section class="panel" id="trackerPanel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Live Delivery Tracker</h2>
+                        <p id="trackerSubtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">
+                            Select a booking below to track its live status</p>
+                    </div>
+                    <span class="otp-badge" id="trackerOtp">Handover OTP: ----</span>
+                </div>
+
+                <div class="tracker-steps" id="trackerSteps">
+                    <div class="tracker-progress" id="trackerProgress" style="width: 0%;"></div>
+                    <div class="tracker-node" data-step="0">
+                        <div class="tracker-dot">1</div>
+                        <span class="tracker-label">Pending</span>
+                    </div>
+                    <div class="tracker-node" data-step="1">
+                        <div class="tracker-dot">2</div>
+                        <span class="tracker-label">Assigned</span>
+                    </div>
+                    <div class="tracker-node" data-step="2">
+                        <div class="tracker-dot">3</div>
+                        <span class="tracker-label">Picked Up</span>
+                    </div>
+                    <div class="tracker-node" data-step="3">
+                        <div class="tracker-dot">4</div>
+                        <span class="tracker-label">Out for Delivery</span>
+                    </div>
+                    <div class="tracker-node" data-step="4">
+                        <div class="tracker-dot">5</div>
+                        <span class="tracker-label">Delivered</span>
+                    </div>
+                </div>
+
+                <div id="trackerAgentInfo" style="margin-top: 18px; font-size: 0.88rem; color: var(--text-muted);">
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Recent Bookings</h2>
+                    <div class="filter-pills" id="customerFilterPills">
+                        <button type="button" class="pill active" data-filter="All">All</button>
+                        <button type="button" class="pill" data-filter="Pending">Pending</button>
+                        <button type="button" class="pill" data-filter="In Transit">In Transit</button>
+                        <button type="button" class="pill" data-filter="Delivered">Delivered</button>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <input type="text" id="customerSearch" class="form-control search-input"
+                        placeholder="Search by Booking ID or destination...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Airport / Terminal</th>
+                                <th>Destination</th>
+                                <th>Bags / Weight</th>
+                                <th>Fare</th>
+                                <th>Status</th>
+                                <th>Track</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerBookingsBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                                    Loading your bookings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="bookingDrawer">
+        <div class="drawer-header">
+            <h3>New Luggage Pickup</h3>
+            <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
+        </div>
+
+        <div id="bookingAlert" class="alert"></div>
+
+        <form id="newBookingForm">
+            <div class="form-group">
+                <label for="bookAirport">Pickup Airport</label>
+                <select id="bookAirport" class="form-control" required>
+                    <option value="DEL - Indira Gandhi Intl">DEL - Indira Gandhi Intl</option>
+                    <option value="BOM - Chhatrapati Shivaji Intl">BOM - Chhatrapati Shivaji Intl</option>
+                    <option value="LKO - Chaudhary Charan Singh Intl">LKO - Chaudhary Charan Singh Intl</option>
+                    <option value="BLR - Kempegowda Intl">BLR - Kempegowda Intl</option>
+                    <option value="IXR - Birsa Munda Airport">IXR - Birsa Munda Airport</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bookTerminal">Terminal / Gate</label>
+                <input type="text" id="bookTerminal" class="form-control" placeholder="e.g., Terminal 3, Arrival Gate 4"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="bookAddress">Delivery Address</label>
+                <textarea id="bookAddress" class="form-control" rows="2" placeholder="Full home or hotel address"
+                    required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="bookTime">Preferred Pickup Time</label>
+                <input type="datetime-local" id="bookTime" class="form-control" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="form-group">
+                    <label for="bookBags">Bags</label>
+                    <input type="number" id="bookBags" class="form-control" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookWeight">Weight (kg)</label>
+                    <input type="number" id="bookWeight" class="form-control" min="1" max="150" value="15" required>
+                </div>
+            </div>
+
+            <div class="fare-output" style="margin-bottom: 18px;">
+                <span>Total Fare</span>
+                <span class="fare-price" id="bookLiveFare">$22.50</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Pickup Booking</button>
+        </form>
+    </aside>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBag — Airport Luggage Pickup & Doorstep Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">✈</span>
+            <span>AeroBag</span>
+        </a>
+        <div class="nav-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#estimator">Fare Estimator</a>
+            <a href="/auth">Track Bag</a>
+            <a href="/auth" class="btn btn-primary btn-sm">Book Now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Your Luggage, Delivered.<br>From Carousel to Your Door.</h1>
+            <p>Skip the baggage claim hassle. AeroBag collects your luggage directly from the airport and delivers it
+                safely to your home, hotel, or office with real-time tracking.</p>
+            <div class="hero-actions">
+                <a href="/auth" class="btn btn-primary">Book Delivery</a>
+                <a href="#how-it-works" class="btn btn-outline">How It Works</a>
+            </div>
+        </div>
+
+        <div class="estimator-card" id="estimator">
+            <h3>Quick Fare Estimator</h3>
+            <p class="estimator-sub">Instant price estimate based on bag count and total weight</p>
+            <form id="estimatorForm">
+                <div class="form-group">
+                    <label for="estAirport">Pickup Airport</label>
+                    <select id="estAirport" class="form-control">
+                        <option value="DEL">Indira Gandhi Intl (DEL)</option>
+                        <option value="BOM">Chhatrapati Shivaji Intl (BOM)</option>
+                        <option value="LKO">Chaudhary Charan Singh Intl (LKO)</option>
+                        <option value="BLR">Kempegowda Intl (BLR)</option>
+                        <option value="IXR">Birsa Munda Airport (IXR)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="estBags">Number of Bags</label>
+                    <input type="number" id="estBags" class="form-control" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="estWeight">Total Weight (kg)</label>
+                    <input type="number" id="estWeight" class="form-control" min="1" max="150" value="15" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Calculate Fare</button>
+            </form>
+            <div class="fare-output">
+                <span>Estimated Fare</span>
+                <span class="fare-price" id="estFareResult">$22.50</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section" id="how-it-works">
+        <span class="section-tag">How It Works</span>
+        <h2>Easy 3-Step Service</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-badge">1</div>
+                <h4>Book &amp; Tag</h4>
+                <p>Schedule your pickup online with your airport, terminal, and delivery address to get an instant
+                    booking ID and handover OTP.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">2</div>
+                <h4>We Collect</h4>
+                <p>Our verified delivery agent collects your bags at the airport terminal and updates your shipment
+                    status in real time.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">3</div>
+                <h4>Doorstep Delivery</h4>
+                <p>Track every stage live on your dashboard and verify delivery at your doorstep using your 4-digit
+                    handover OTP.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
